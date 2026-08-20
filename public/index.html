@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  </head>
+  <body>
+    <div class="app-shell">
+            <aside class="sidebar">
+
+        <button class="new-chat-button" id="newChatButton">
+          <i class="fa fa-minus"></i>
+          <span>Clear chat</span>
+        </button>
+
+        <div class="sidebar-bottom">
+          <button class="download-button" id="downloadButton">
+            <i class="fa fa-windows"></i>
+            <span>Download desktop app</span>
+          </button>
+
+          <button class="settings-button" id="settingsButton">
+            <span class="gear">⚙</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </aside>
+
+
+      <main class="chat-panel">
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message Chatbot"></textarea>
+          <button type="submit" id="sendButton">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModal">
+      <section class="modal" role="dialog" aria-labelledby="settingsTitle">
+        <button class="modal-close" id="closeSettingsButton">&times;</button>
+        <h2 id="settingsTitle">Settings</h2>
+
+        <label for="providerSelect">Provider</label>
+        <select id="providerSelect">
+          <option value="google">Google (Gemini)</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+        </select>
+
+        <label for="apiKeyInput">API key</label>
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your API key">
+        <a id="apiKeyLink" href="#" target="_blank">Get API key</a>
+
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        </select>
+        <a href="#" id="refreshModelsLink">Load available models</a>
+
+        <label for="themeSelect">Theme</label>
+        <select id="themeToggle">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+
+        <button class="save-settings" id="saveSettingsButton">Save</button>
+      </section>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
